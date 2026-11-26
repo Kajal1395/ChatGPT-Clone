@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, IconButton, TextField } from '@mui/material'
+import { IconButton, TextField } from '@mui/material'
 import SendIcon from '@mui/icons-material/Send';
-import { sendMessage } from '../store/chatThunk';
+import { sendMessage } from '../../store/chatThunk';
+import './ChatInput.css';
 
 const ChatInput = () => {
     const [text, setText] = useState('')
@@ -15,7 +16,7 @@ const ChatInput = () => {
         setText('')
     }
     return (
-        <Box sx={{ display: 'flex', gap: 1, p: 2, borderTop: '1px solid #ddd' }}>
+        <div className='chat-input'>
             <TextField
                 fullWidth size='small'
                 placeholder='Type a message...'
@@ -26,7 +27,7 @@ const ChatInput = () => {
             < IconButton color='primary' onClick={handleSend} disabled={isStreaming}>
                 <SendIcon />
             </IconButton>
-        </Box>
+        </div>
     )
 }
 
