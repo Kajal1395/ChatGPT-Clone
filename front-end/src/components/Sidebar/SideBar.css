@@ -1,0 +1,12 @@
+.sidebar {
+  width: clamp(12rem, 25%, 16.25rem);
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-list {
+  flex: 1;
+}

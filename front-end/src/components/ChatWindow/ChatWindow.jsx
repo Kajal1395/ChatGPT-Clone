@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import { Box } from '@mui/material'
-import MessageBubble from './MessageBubble';
-import ChatInput from './ChatInput';
+import MessageBubble from '../MessageBubble/MessageBubble';
+import ChatInput from '../ChatInput/ChatInput';
+import './ChatWindow.css';
 
 const ChatWindow = () => {
     const messages = useSelector((state) => state.chat.messages)
@@ -11,15 +11,15 @@ const ChatWindow = () => {
     useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages]);
 
     return (
-        <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-            <Box sx={{ flex: 1, overflow: 'auto', p: 3 }}>
+        <div className='chat-window'>
+            <div className='chat-messages'>
                 {messages.map((message) => (
                     <MessageBubble key={message.id} role={message.role} content={message.content} />
                 ))}
                 <div ref={bottomRef} />
-            </Box>
+            </div>
             <ChatInput />
-        </Box>
+        </div>
     )
 }
 

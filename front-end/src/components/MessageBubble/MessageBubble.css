@@ -1,0 +1,54 @@
+.message-row {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.message-row.assistant {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.bubble.user {
+  background: var(--user-bubble);
+  color: var(--user-text);
+}
+
+.bubble.assistant {
+  background: var(--assistant-bubble);
+}
+
+.bubble p {
+  margin: 0;
+}
+
+.bubble table {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+}
+
+.bubble th,
+.bubble td {
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.5rem;
+}
+
+.bubble pre {
+  overflow-x: auto;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--code-bg);
+}
+
+.bubble code {
+  font-family: monospace;
+}
