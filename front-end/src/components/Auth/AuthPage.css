@@ -1,0 +1,28 @@
+.auth-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  
+  .auth-card {
+    width: 100%;
+    max-width: 24rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+  }
+  
+  .auth-title {
+    margin: 0;
+  }
+  
+  .auth-error {
+    white-space: pre-line;
+  }
