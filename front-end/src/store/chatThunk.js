@@ -15,6 +15,8 @@ import {
 import { fetchConversations } from "./conversationsThunks";
 import { logout } from "./authThunks";
 
+let controller = null;
+
 const handleError = (err, dispatch) => {
   if (err.status === 401) {
     dispatch(logout());
@@ -49,9 +51,7 @@ export const deleteConversation = (id) => async (dispatch, getState) => {
       method: "DELETE",
       token: getState().auth.token,
     });
-    console.log('1. delete request finished', id);
     dispatch(removeConversation(id));
-    console.log('2. REMOVE dispatched');
     if (getState().conversations.activeId === id) {
       dispatch(startNewChat());
     }
@@ -60,11 +60,16 @@ export const deleteConversation = (id) => async (dispatch, getState) => {
   }
 };
 
+export const stopStreaming = () => () => {
+  if (controller) controller.abort();
+};
+
 export const sendMessage = (text) => async (dispatch, getState) => {
   dispatch(setChatError(null));
+  const current = new AbortController();
+  controller = current;
   try {
     let { activeId } = getState().conversations;
-    console.log(activeId, "active");
     if (!activeId) {
       const created = await apiRequest("/conversations/", {
         method: "POST",
@@ -83,12 +88,17 @@ export const sendMessage = (text) => async (dispatch, getState) => {
     await streamRequest(`/conversations/${activeId}/stream/`, {
       body: { content: text },
       token: getState().auth.token,
+      signal: controller.signal,
       onToken: (token) => dispatch(appendToken(token)),
     });
     dispatch(fetchConversations());
   } catch (err) {
+    if (current.signal.aborted) {
+      dispatch(fetchConversations());
+    }
     handleError(err, dispatch);
   } finally {
+    controller = null;
     dispatch(setStreaming(false));
   }
 };
