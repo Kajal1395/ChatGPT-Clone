@@ -3,6 +3,7 @@ venv/
 .venv/
 env/
 
+.env
 # Django database
 back-end/db.sqlite3
 
