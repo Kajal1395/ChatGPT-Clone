@@ -1,27 +1,60 @@
-import { addMessage, appendToken, setStreaming } from "./chatActions";
-const FAKE_REPLY = `Here is a **markdown** reply:
+import {
+  addMessage,
+  appendToken,
+  clearChat,
+  setChatError,
+  setStreaming,
+} from "./chatActions";
+import { apiRequest, streamRequest } from "../api/client";
+import {
+  addConversations,
+  setActiveConversation,
+} from "./conversationsReducer";
+import { fetchConversations } from "./conversationsThunks";
+import { logout } from "./authThunks";
 
-- Item one
-- Item two
-
-| Name | Role |
-|------|------|
-| Redux | State |
-| MUI | UI |
-
-\`\`\`js
-console.log('hello');
-\`\`\`
-`;
-export const sendMessage = (text) => async (dispatch) => {
-  dispatch(addMessage({ id: Date.now(), role: "user", content: text }));
-  dispatch(addMessage({ id: Date.now() + 1, role: "assistant", content: "" }));
-  dispatch(setStreaming(true));
-
-  for (const word of FAKE_REPLY.split(" ")) {
-    await new Promise((resolve) => setTimeout(resolve, 80));
-    dispatch(appendToken(word + " "));
+const handleError = (err, dispatch) => {
+  if (err.status === 401) {
+    dispatch(logout());
+  } else {
+    dispatch(setChatError(err.message));
   }
+};
 
-  dispatch(setStreaming(false));
+export const startNewChat = () => (dispatch) => {
+  dispatch(setActiveConversation(null));
+  dispatch(clearChat());
+};
+
+export const sendMessage = (text) => async (dispatch, getState) => {
+  dispatch(setChatError(null));
+  try {
+    let { activeId } = getState().conversations;
+    console.log(activeId, "active");
+    if (!activeId) {
+      const created = await apiRequest("/conversations/", {
+        method: "POST",
+        body: { title: "New chat" },
+        token: getState().auth.token,
+      });
+      dispatch(addConversations(created));
+      dispatch(setActiveConversation(created.id));
+      activeId = created.id;
+    }
+    const makeId = (prefix) =>
+      `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    dispatch(addMessage({ id: makeId("u"), role: "user", content: text }));
+    dispatch(addMessage({ id: makeId("a"), role: "assistant", content: "" }));
+    dispatch(setStreaming(true));
+    await streamRequest(`/conversations/${activeId}/stream/`, {
+      body: { content: text },
+      token: getState().auth.token,
+      onToken: (token) => dispatch(appendToken(token)),
+    });
+    dispatch(fetchConversations());
+  } catch (err) {
+    handleError(err, dispatch);
+  } finally {
+    dispatch(setStreaming(false));
+  }
 };
