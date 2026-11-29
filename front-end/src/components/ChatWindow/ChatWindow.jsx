@@ -1,11 +1,20 @@
 import { useEffect, useRef } from "react";
-import { useSelector } from "react-redux";
-import { Alert } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
+import { Alert, Chip } from "@mui/material";
 import MessageBubble from "../MessageBubble/MessageBubble";
 import ChatInput from "../ChatInput/ChatInput";
+import { sendMessage } from "../../store/chatThunk";
 import "./ChatWindow.css";
 
+const SUGGESTIONS = [
+    'Explain Redux in simple terms',
+    'Compare React and Vue in a table',
+    'Write a Python function to reverse a string',
+    'Give me a 3-day study plan for Django',
+];
+
 const ChatWindow = () => {
+    const dispatch = useDispatch()
     const { messages, isStreaming, error } = useSelector((state) => state.chat);
     const bottomRef = useRef(null);
 
@@ -24,6 +33,16 @@ const ChatWindow = () => {
                 {visibleMessages.length === 0 && !waiting && (
                     <div className="chat-empty">
                         <h2>How can I help you today?</h2>
+                        <div className="chat-suggestions">{SUGGESTIONS.map((suggestion) => (
+                            <Chip
+                                key={suggestion}
+                                label={suggestion}
+                                variant="outlined"
+                                clickable
+                                disabled={isStreaming}
+                                onClick={() => dispatch(sendMessage(suggestion))}
+                            />
+                        ))}</div>
                     </div>
                 )}
                 {visibleMessages.map((message) => (
@@ -36,13 +55,15 @@ const ChatWindow = () => {
                 {waiting && <div className="chat-thinking">Thinking...</div>}
                 <div ref={bottomRef} />
             </div>
-            {error && (
-                <Alert severity="error" className="chat-error">
-                    {error}
-                </Alert>
-            )}
+            {
+                error && (
+                    <Alert severity="error" className="chat-error">
+                        {error}
+                    </Alert>
+                )
+            }
             <ChatInput />
-        </div>
+        </div >
     );
 };
 
