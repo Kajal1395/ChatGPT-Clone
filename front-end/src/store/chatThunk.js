@@ -3,12 +3,14 @@ import {
   appendToken,
   clearChat,
   setChatError,
+  setMessages,
   setStreaming,
 } from "./chatActions";
 import { apiRequest, streamRequest } from "../api/client";
 import {
   addConversations,
   setActiveConversation,
+  removeConversation,
 } from "./conversationsReducer";
 import { fetchConversations } from "./conversationsThunks";
 import { logout } from "./authThunks";
@@ -24,6 +26,38 @@ const handleError = (err, dispatch) => {
 export const startNewChat = () => (dispatch) => {
   dispatch(setActiveConversation(null));
   dispatch(clearChat());
+};
+
+export const selectConversation = (id) => async (dispatch, getState) => {
+  dispatch(setActiveConversation(id));
+  dispatch(clearChat());
+  try {
+    const data = await apiRequest(`/conversations/${id}/`, {
+      token: getState().auth.token,
+    });
+    if (getState().conversations.activeId === id) {
+      dispatch(setMessages(data.messages));
+    }
+  } catch (err) {
+    handleError(err, dispatch);
+  }
+};
+
+export const deleteConversation = (id) => async (dispatch, getState) => {
+  try {
+    await apiRequest(`/conversations/${id}/`, {
+      method: "DELETE",
+      token: getState().auth.token,
+    });
+    console.log('1. delete request finished', id);
+    dispatch(removeConversation(id));
+    console.log('2. REMOVE dispatched');
+    if (getState().conversations.activeId === id) {
+      dispatch(startNewChat());
+    }
+  } catch (err) {
+    handleError(err, dispatch);
+  }
 };
 
 export const sendMessage = (text) => async (dispatch, getState) => {
