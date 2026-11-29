@@ -1,6 +1,7 @@
 import { apiRequest } from "../api/client";
 import { authLoading, authSuccess, authError, authLogout } from "./authReducer";
 import { clearConversations } from "./conversationsReducer";
+import { clearChat } from './chatActions';
 
 export const login = (username, password) => async (dispatch) => {
   dispatch(authLoading());
@@ -38,4 +39,5 @@ export const logout =()=>(dispatch) => {
   localStorage.removeItem("username");
   dispatch(authLogout());
   dispatch(clearConversations());
+  dispatch(clearChat())
 };

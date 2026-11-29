@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { startNewChat } from "../../store/chatThunk";
 import {
     Button,
     Icon,
@@ -35,7 +36,7 @@ const SideBar = () => {
                 fullWidth
                 variant="outlined"
                 startIcon={<AddIcon />}
-                onClick={() => dispatch(createConversation())}
+                onClick={() => dispatch(startNewChat())}
             >
                 New Chat
             </Button>
