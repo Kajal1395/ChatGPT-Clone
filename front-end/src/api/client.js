@@ -46,11 +46,12 @@ export async function apiRequest(path, { method = "GET", body, token } = {}) {
   }
 }
 
-export async function streamRequest(path, { body, token, onToken }) {
+export async function streamRequest(path, { body, token, onToken,signal }) {
     const response = await fetch(`${API_URL}${path}`, {
         method: 'POST',
         headers: buildHeaders(token),
         body: JSON.stringify(body),
+        signal,
     });
     if (!response.ok) throw await buildError(response);
     const reader = response.body.getReader()
