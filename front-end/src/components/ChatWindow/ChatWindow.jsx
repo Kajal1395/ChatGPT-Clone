@@ -8,10 +8,12 @@ import { sendMessage } from "../../store/chatThunk";
 import "./ChatWindow.css";
 
 const SUGGESTIONS = [
-    'Explain Redux in simple terms',
+    'Explain photosynthesis',
     'Compare React and Vue in a table',
     'Write a Python function to reverse a string',
-    'Give me a 3-day study plan for Django',
+    'Best laptop for gaming',
+    'Give 5-day gym workout plan',
+    'Top 5 mobile available in market'
 ];
 
 const ChatWindow = () => {
