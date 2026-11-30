@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { IconButton, Menu, MenuItem, Tooltip } from "@mui/material";
 import DownloadIcon from "@mui/icons-material/Download";
@@ -13,6 +13,13 @@ export default function ChatHeader() {
 
     const title = active ? active.title : "New Chat";
     const canExport = Boolean(active) && messages.length > 0 && !isStreaming;
+
+    useEffect(() => {
+        document.title = active ? active.title : 'ChatGPT Clone'
+        return () => {
+            document.title = 'ChatGPT Clone'
+        }
+    }, [active])
 
     const handleExport = (exporter) => {
         exporter(title, messages);
