@@ -5,4 +5,4 @@ from .views import ConversationViewSet, stream_reply
 router = DefaultRouter()
 router.register("conversations", ConversationViewSet, basename="conversation")
 
-urlpatterns = [path("conversations/<int:pk>/stream/",stream_reply)] + router.urls
+urlpatterns = [path("conversations/<int:pk>/stream/", stream_reply)] + router.urls
