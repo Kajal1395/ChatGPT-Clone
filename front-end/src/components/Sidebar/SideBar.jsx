@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
     startNewChat,
@@ -7,18 +7,20 @@ import {
 } from "../../store/chatThunk";
 import {
     Button,
-    Icon,
     IconButton,
+    InputAdornment,
     List,
     ListItemButton,
     ListItemText,
     ListItem,
+    TextField,
 } from "@mui/material";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
+import SearchIcon from '@mui/icons-material/Search';
 import AddIcon from "@mui/icons-material/Add";
 import LogoutIcon from "@mui/icons-material/Logout";
-import DeleteIcon from '@mui/icons-material/Delete';
+import DeleteIcon from "@mui/icons-material/Delete";
 import { toggleTheme } from "../../store/settingsReducer";
 import { logout } from "../../store/authThunks";
 import { fetchConversations } from "../../store/conversationsThunks";
@@ -27,9 +29,15 @@ import "./Sidebar.css";
 const SideBar = () => {
     const dispatch = useDispatch();
     const mode = useSelector((state) => state.settings.mode);
+    const [query, setQuery] = useState("");
     const username = useSelector((state) => state.auth.username);
     const { items, activeId } = useSelector((state) => state.conversations);
     const isStreaming = useSelector((state) => state.chat.isStreaming);
+
+    const search = query.trim().toLowerCase();
+    const filtered = search
+        ? items.filter((chat) => chat.title.toLowerCase().includes(search))
+        : items;
 
     useEffect(() => {
         dispatch(fetchConversations());
@@ -51,8 +59,29 @@ const SideBar = () => {
             >
                 New Chat
             </Button>
+            <TextField
+                className="sidebar-search"
+                size="small"
+                placeholder="Search chats"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                slotProps={{
+                    input: {
+                        startAdornment: (
+                            <InputAdornment position="start">
+                                <SearchIcon fontSize="small" />
+                            </InputAdornment>
+                        ),
+                    },
+                }}
+            />
             <List className="sidebar-list">
-                {items.map((conversation) => (
+                {filtered.length === 0 && (
+                    <div className="sidebar-empty">
+                        {search ? "No chats found" : "No chats yet"}
+                    </div>
+                )}
+                {filtered.map((conversation) => (
                     <ListItem
                         key={conversation.id}
                         disablePadding
@@ -70,8 +99,12 @@ const SideBar = () => {
                         <ListItemButton
                             selected={conversation.id === activeId}
                             disabled={isStreaming}
-                            onClick={() => dispatch(selectConversation(conversation.id))}>
-                            <ListItemText className="sidebar-chat-title" primary={conversation.title} />
+                            onClick={() => dispatch(selectConversation(conversation.id))}
+                        >
+                            <ListItemText
+                                className="sidebar-chat-title"
+                                primary={conversation.title}
+                            />
                         </ListItemButton>
                     </ListItem>
                 ))}
@@ -88,7 +121,7 @@ const SideBar = () => {
                     </IconButton>
                 </div>
             </div>
-        </div >
+        </div>
     );
 };
 

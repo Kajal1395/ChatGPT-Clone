@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Alert, Chip } from "@mui/material";
 import MessageBubble from "../MessageBubble/MessageBubble";
 import ChatInput from "../ChatInput/ChatInput";
+import ChatHeader from '../ChatHeader/ChatHeader';
 import { sendMessage } from "../../store/chatThunk";
 import "./ChatWindow.css";
 
@@ -29,6 +30,7 @@ const ChatWindow = () => {
 
     return (
         <div className="chat-window">
+            <ChatHeader />
             <div className="chat-messages">
                 {visibleMessages.length === 0 && !waiting && (
                     <div className="chat-empty">
