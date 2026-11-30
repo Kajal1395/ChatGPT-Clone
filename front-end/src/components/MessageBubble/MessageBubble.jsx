@@ -1,4 +1,6 @@
 import { useState } from "react";
+import rehypeHightlight from 'rehype-highlight';
+import 'highlight.js/styles/github-dark.css';
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { IconButton, Tooltip } from "@mui/material";
@@ -19,7 +21,7 @@ function MessageBubble({ role, content }) {
     return (
         <div className={`message-row ${role}`}>
             <div className={`bubble ${role}`}>
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHightlight]}>{content}</ReactMarkdown>
                 {role === "assistant" && (
                     <div className="bubble-actions">
                         <Tooltip title={copied ? "Copied" : "Copy"}>
