@@ -5,28 +5,28 @@ This project is ChatGPT-inspired conversational application build using React.js
 It provides an interface where users can submit messages and receive AI-generated responses.The application supports real-time response streaming to simulate the conversational experience of ChatGPT.
 
 ## Features
-Interactive conversational chat interface.
-Create and manage conversations.
-Send messages and receive AI-generated responses.
-Stream AI responses in real time.
-Render Markdown-formatted responses.
-Syntax highlighting for code snippets.
-Responsive user interface.
-Export and download chat in md or json format.
-Copy response from clipboard.
-Quick chat via suggestions.
-Follow up chat in the saved old chats.
-Search or delete old save chats.
-Backend API integration with Groq
-Toggle Theme.
+- Interactive conversational chat interface.
+- Create and manage conversations.
+- Send messages and receive AI-generated responses.
+- Stream AI responses in real time.
+- Render Markdown-formatted responses.
+- Syntax highlighting for code snippets.
+- Responsive user interface.
+- Export and download chat in md or json format.
+- Copy response from clipboard.
+- Quick chat via suggestions.
+- Follow up chat in the saved old chats.
+- Search or delete old save chats.
+- Backend API integration with Groq
+- Toggle Theme.
 
 ## Tech Stack
-Frontend : React.js, Redux, Material UI(MUI), JavaScript (ES6+).
-Backend : Python, Django, Django REST Framework, SQLite
+- Frontend : React.js, Redux, Material UI(MUI), JavaScript (ES6+).
+- Backend : Python, Django, Django REST Framework, SQLite
 
 ## AI Integration
-Groq API / LLM integration (update according to your implementation)
-Streaming responses
+- Groq API / LLM integration (update according to your implementation)
+- Streaming responses
 
 ## Prerequisites
 
@@ -70,16 +70,53 @@ DEBUG=True
 
 ## Local Setup
 
-### 1. Back-end
+### 1. Back-end Setup
+For macOS / Linux
 ```bash
 cd back-end
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env        # then edit .env: add your GROQ_API_KEY and a SECRET_KEY
+
+# Create virtual environment
+python3 -m venv .venv
+
+# Activate virtual environment
+source .venv/bin/activate
+
+# Install dependencies
+python -m pip install -r requirements.txt
+
+# Configure environment variables
+cp .env.example .env
+
+# Run database migrations
 python manage.py migrate
+
+# Start Django server
 python manage.py runserver
 ```
+For Windows PowerShell
+
+```bash
+cd back-end
+
+# Create virtual environment
+py -m venv .venv
+
+# Activate virtual environment
+.venv\Scripts\Activate.ps1
+
+# Install dependencies
+python -m pip install -r requirements.txt
+
+# Configure environment variables
+Copy-Item .env.example .env
+
+# Run database migrations
+python manage.py migrate
+
+# Start Django server
+python manage.py runserver
+```
+
 The API runs at http://127.0.0.1:8000/api/
 
 To generate a `SECRET_KEY`:
@@ -99,23 +136,24 @@ npm run dev
 ```
 Open http://localhost:5173, register an account, and start chatting.
 
-
 ## Docker Requirements
 - Docker Desktop
 - Git
 
 ## Setup
 
-Clone the repository.
-Configure the required environment variables.
-Run:
+- Clone the repository.
+- Configure the required environment variables.
+- Run:
 
+```bash
 docker compose up --build
+```
 
 ## Access
 
-Frontend: http://localhost:5173
-Backend: http://localhost:8000
+- Frontend: http://localhost:5173
+- Backend: http://localhost:8000
 
 ## Project structure
 ```
@@ -126,20 +164,20 @@ CHATGPT-CLONE/
 ```
 
 ## Data Models
-User: Django built-in user
-Conversation: user(FK),title,created_at,updated_at
-Message: conversation(FK,related_name=messages),role(user or assistant),content,created_at
+- User: Django built-in user
+- Conversation: user(FK),title,created_at,updated_at
+- Message: conversation(FK,related_name=messages),role(user or assistant),content,created_at
 
 ## API
 All routes except register and login need the header `Authorization: Bearer <access token>`.
 
-POST : `/api/auth/register/` (Create an account)
-POST : `/api/auth/login/` (Get access and refresh token)
-POST : `api/auth/refresh/` (Get a new access token)
-GET,POST : `/api/conversations/` (List my chats, create a chat)
-GET, PUT, PATCH, DELETE : `/api/conversations/<id>/` (Open (with messages), rename, delete)
-GET,POST : `/api/conversations/<id>/messages/` (List or add a message )
-POST : `/api/conversations/<id>/stream/` (Send `{ "content": "..." }` and stream the reply)
+- POST : `/api/auth/register/` (Create an account)
+- POST : `/api/auth/login/` (Get access and refresh token)
+- POST : `api/auth/refresh/` (Get a new access token)
+- GET,POST : `/api/conversations/` (List my chats, create a chat)
+- GET, PUT, PATCH, DELETE : `/api/conversations/<id>/` (Open (with messages), rename, delete)
+- GET,POST : `/api/conversations/<id>/messages/` (List or add a message )
+- POST : `/api/conversations/<id>/stream/` (Send `{ "content": "..." }` and stream the reply)
 
 Authentication: Conversation endpoints require a valid JWT access token.
 
@@ -147,31 +185,31 @@ Authentication: Conversation endpoints require a valid JWT access token.
 
 The application follows a simple client-server architecture. The React frontend communicates with the Django REST Framework backend through REST APIs. Django handles user authentication, conversation management, and message processing. SQLite stores user and conversation data, while Groq API is used to generate AI responses. Server-Sent Events (SSE) are used to stream responses from the backend to the frontend.
 
-React + Django REST Framework: Chosen to separate frontend presentation from backend business logic.
-JWT Authentication: Used to authenticate API requests without maintaining server-side session state.
-SQLite: Used for simple local development without requiring a separate database server.
-Server-Sent Events (SSE): Used to stream AI responses incrementally rather than waiting for the complete response.
-Groq API: Used to integrate an external LLM without hosting model weights locally.
-Conversation History: The most recent 20 messages are passed to the LLM to provide conversational context while limiting request size.
+- React + Django REST Framework: Chosen to separate frontend presentation from backend business logic.
+- JWT Authentication: Used to authenticate API requests without maintaining server-side session state.
+- SQLite: Used for simple local development without requiring a separate database server.
+- Server-Sent Events (SSE): Used to stream AI responses incrementally rather than waiting for the complete response.
+- Groq API: Used to integrate an external LLM without hosting model weights locally.
+- Conversation History: The most recent 20 messages are passed to the LLM to provide conversational context while limiting request size.
 
 ## Assumptions
-Users have a valid account to access protected conversation APIs.
-A valid Groq API key is configured in the backend environment.
-The application is intended for local development and technical evaluation.
-The configured LLM model is available through the Groq API.
+- Users have a valid account to access protected conversation APIs.
+- A valid Groq API key is configured in the backend environment.
+- The application is intended for local development and technical evaluation.
+- The configured LLM model is available through the Groq API.
 
 ## Limitations
-SQLite is currently used instead of a production database such as PostgreSQL.
-Only one configured LLM model is currently supported.
-Conversation context is limited to the most recent 20 messages.
-AI response generation depends on the availability and rate limits of the Groq API.
-Production deployment, scaling, and advanced monitoring are not currently implemented.
-Image generation and image-based responses are not currently supported.
+- SQLite is currently used instead of a production database such as PostgreSQL.
+- Only one configured LLM model is currently supported.
+- Conversation context is limited to the most recent 20 messages.
+- AI response generation depends on the availability and rate limits of the Groq API.
+- Production deployment, scaling, and advanced monitoring are not currently implemented.
+- Image generation and image-based responses are not currently supported.
 
 ## AI Provider and Model Limitations
-Integrated Groq API using the openai/gpt-oss-120b model.
-Selected Groq because its free tier allowed AI integration without additional API usage costs during development.
-The selected model has a knowledge cutoff of June 2024, so it may not provide accurate information about events or developments after that date.
-The application does not currently use web search or external retrieval to fetch real-time information.
-Groq's free tier is subject to usage limits and rate limits, which may affect availability during heavy usage.
+- Integrated Groq API using the openai/gpt-oss-120b model.
+- Selected Groq because its free tier allowed AI integration without additional API usage costs during development.
+- The selected model has a knowledge cutoff of June 2024, so it may not provide accurate information about events or developments after that date.
+- The application does not currently use web search or external retrieval to fetch real-time information.
+- Groq's free tier is subject to usage limits and rate limits, which may affect availability during heavy usage.
 
