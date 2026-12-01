@@ -1,0 +1,21 @@
+services:
+    backend:
+      build:
+        context: ./back-end
+      container_name: django_backend
+      ports:
+        - "8000:8000"
+      volumes:
+        - ./back-end:/app
+
+    front-end:
+      build:
+        context: ./front-end
+      container_name: react_frontend
+      ports:
+        - "5173:5173"
+      volumes:
+        - ./front-end:/app
+        - /app/node_modules
+      depends_on:
+        - backend
