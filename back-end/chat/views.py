@@ -45,7 +45,7 @@ class ConversationViewSet(viewsets.ModelViewSet):
         conversation = self.get_object()
 
         if request.method == "GET":
-            serializer = MessageSerializer(conversation.message.all(), many=True)
+            serializer = MessageSerializer(conversation.messages.all(), many=True)
             return Response(serializer.data)
 
         serializer = MessageSerializer(data=request.data)
@@ -64,7 +64,7 @@ def stream_reply(request, pk):
             {"content": ["This field is required."]}, status=status.HTTP_400_BAD_REQUEST
         )
     Message.objects.create(conversation=conversation, role="user", content=content)
-    if conversation.title == "New chat":
+    if conversation.title == "New Chat":
         conversation.title = content[:40]
         conversation.save(update_fields=["title", "updated_at"])
     history = [

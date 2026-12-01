@@ -43,7 +43,7 @@ Ensure the following software and configurations are available before running th
 ### Backend Requirements
 
 - Python: 3.11
-- Django: 5.2
+- Django: 4.2.27
 - Django REST Framework
 - Groq Python SDK
 - SQLite: Database
@@ -145,8 +145,12 @@ Open http://localhost:5173, register an account, and start chatting.
 
 - Clone the repository.
 - Configure the required environment variables.
-- Run:
+- Create the backend environment file
+```cp back-end/.env.example back-end/.env```
 
+- Enter your own Groq API key and Django secret key in back-end/.env
+
+- Run:
 ```bash
 docker compose up --build
 ```
