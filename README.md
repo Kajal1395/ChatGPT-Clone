@@ -130,10 +130,11 @@ In a second terminal:
 cd front-end
 npm install
 cp .env.example .env
-Add the backend API URL in .env
-VITE_API_URL=http://127.0.0.1:8000/api 
 npm run dev
 ```
+Note
+- The .env.example file already includes the backend API URL (VITE_API_URL=http://127.0.0.1:8000/api). Copying it to .env configures the frontend to connect to the local Django backend.
+
 Open http://localhost:5173, register an account, and start chatting.
 
 ## Docker Requirements
