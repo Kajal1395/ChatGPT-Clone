@@ -68,7 +68,9 @@ DEBUG=True
 - Postman (optional, for API testing)
 - Modern web browser
 
-## 1. Back-end
+## Local Setup
+
+### 1. Back-end
 ```bash
 cd back-end
 python3 -m venv venv
@@ -85,7 +87,7 @@ To generate a `SECRET_KEY`:
 python3 -c "import secrets; print(secrets.token_urlsafe(50))"
 ```
 
-## 2. Front-end
+### 2. Front-end
 In a second terminal:
 ```bash
 cd front-end
@@ -96,6 +98,24 @@ VITE_API_URL=http://127.0.0.1:8000/api
 npm run dev
 ```
 Open http://localhost:5173, register an account, and start chatting.
+
+
+## Docker Requirements
+- Docker Desktop
+- Git
+
+## Setup
+
+Clone the repository.
+Configure the required environment variables.
+Run:
+
+docker compose up --build
+
+## Access
+
+Frontend: http://localhost:5173
+Backend: http://localhost:8000
 
 ## Project structure
 ```
